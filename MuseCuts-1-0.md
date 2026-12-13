@@ -1,6 +1,6 @@
 # MuseCuts : MuseとiPhoneショートカットの双方向連携
 
-版: 1.2.4
+版: 1.2.5
 作成: 2026/12/10
 更新: 2026/12/13
 状態: 計画書。
@@ -295,14 +295,6 @@ musecuts-open ChatGPT
 本計画書は、受け口レシピ MuseCutsCore の利用を前提とする。
 MuseCutsCore は、定型メッセージからカテゴリ部（dispatch）とデータ部（data）を分離取得するまでを提供する基盤レシピで、その先の分岐は各自で追加する。
 RoutineHub で配布している: https://routinehub.co/shortcut/27323/
-
-### 受け口レシピの例（MuseCutsReceive v0.1）
-
-定型メッセージからカテゴリ部（disp）とデータ部（data）に分ける処理は共通で、
-その先の分岐（open／run／memo 等）は用例である。メモ先の指定など、
-環境に合わせて差し替える前提の箇所を含む。
-
-![MuseCutsReceive レシピ](musecuts-receive-recipe.jpeg)
 
 ## 6. 実測データ（2026/12/09?10、検証者の環境）
 
