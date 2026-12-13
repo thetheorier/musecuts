@@ -1,6 +1,6 @@
 # MuseCuts: Two-Way Integration Between Muse and iPhone Shortcuts
 
-Version: 1.2
+Version: 1.2.1
 Created: 2026/12/10
 Updated: 2026/12/13
 Status: Plan document.
@@ -367,6 +367,7 @@ Notes:
    - Example: "Tomorrow at 10:00, send just: musecuts"
 4. If the notification arrives on the iPhone and the automation fires, it is a success
 5. Once it works, expand the tags and processing to your own uses. If you need the return path, choose from the options in §8
+6. Tell your Muse the URL of this plan's repository and ask it to check for updates, so you notice when a new version comes out. Not everyone will think of this, so it is noted here
 
 ## 11. Things for Each User to Work Out with Their Own Muse
 
