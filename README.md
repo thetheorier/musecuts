@@ -31,4 +31,4 @@ Separating the dispatch and the data from the fixed-format message is the common
 the branches after that (open / run / memo, etc.) are examples. Some parts,
 such as which note to append to, are meant to be adapted to your own environment.
 
-![MuseCutsReceive recipe](musecuts-receive-recipe.jpeg)
+![MuseCutsReceive recipe](IMG_1149.jpeg)
