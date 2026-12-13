@@ -1,6 +1,6 @@
 # MuseCuts: Two-Way Integration Between Muse and iPhone Shortcuts
 
-Version: 1.2.3
+Version: 1.2.5
 Created: 2026/12/10
 Updated: 2026/12/13
 Status: Plan document.
@@ -85,10 +85,10 @@ With no branching, use `musecuts data`; omitting the data part is also fine (`mu
 
 Category examples confirmed in practice (2026/12/12):
 
-- `musecuts-open ChatGPT` — launch the app named in the data part
-- `musecuts-run BatteryChecker` — run the Shortcuts recipe named in the data part
-- `musecuts-memo` — append to a designated note, prompting for input ("Ask for Input")
-- `musecuts-memo hogehoge` — automatically append the data part as text to a designated note
+- `musecuts-open ChatGPT` ? launch the app named in the data part
+- `musecuts-run BatteryChecker` ? run the Shortcuts recipe named in the data part
+- `musecuts-memo` ? append to a designated note, prompting for input ("Ask for Input")
+- `musecuts-memo hogehoge` ? automatically append the data part as text to a designated note
 
 Notes (measured):
 
@@ -290,17 +290,15 @@ Send it as standalone tasks every 10 minutes from 07:30, 5 times
 Verified: the flow of creating a timed task in Muse → notification automation → re-notifying the notification body was an unqualified success (2026/12/09).
 On 2026/12/12, we also succeeded in practice at opening an app without touching the iPhone, using a message from Muse.
 
-### Example Receiver Recipe (MuseCutsReceive v0.1)
+### Receiver Recipe: MuseCutsCore
 
-The processing that splits a fixed-format message into the category part (disp) and the data part (data) is common;
-the branching after that (open/run/memo, etc.) consists of examples. It includes parts, such as specifying the destination note,
-that are meant to be replaced to suit your environment.
+This plan assumes the use of the receiver recipe MuseCutsCore.
+MuseCutsCore is a base recipe that separates the dispatch (branch category) and the data from the fixed-format message; you add your own branches after that.
+It is distributed on RoutineHub: https://routinehub.co/shortcut/27323/
 
-![MuseCutsReceive recipe](musecuts-receive-recipe.jpeg)
+## 6. Measured Data (2026/12/09?10, in the verifier's environment)
 
-## 6. Measured Data (2026/12/09–10, in the verifier's environment)
-
-### 6.1 Ten tests at one-minute intervals (16:40–16:49)
+### 6.1 Ten tests at one-minute intervals (16:40?16:49)
 
 - Message times on the Muse side: +1 to +6 seconds from schedule, median +2 seconds, no misses
 - Notification reception on the iPhone side: +10 to +40 seconds from schedule, median about +20 seconds by feel
@@ -311,7 +309,7 @@ that are meant to be replaced to suit your environment.
 
 ### 6.3 Twenty-seconds-early test
 
-- Reserved to send 20 seconds before the target. Arrival in chat varied: 15–16 seconds before the target, 6 seconds after, 12 seconds before, and so on
+- Reserved to send 20 seconds before the target. Arrival in chat varied: 15?16 seconds before the target, 6 seconds after, 12 seconds before, and so on
 - Sending 20 seconds early is "better than not doing it," but in some cases there is a difference of about a minute
 
 ### 6.4 Return path (GAS) test
@@ -333,8 +331,8 @@ that are meant to be replaced to suit your environment.
 
 - Reminders where being early is fine: send 20 seconds to 1 minute early
 - Things where being late is a problem: send 1 minute early
-- Things where both early and late are a problem: send 1 minute early, include the target time in the body, and have the Shortcuts side wait until the target time — a two-stage approach (proposal, not implemented)
-- Interval guidelines: every minute is difficult. Every 10–20 minutes is within tolerance; every 1–2 hours, the error is almost negligible
+- Things where both early and late are a problem: send 1 minute early, include the target time in the body, and have the Shortcuts side wait until the target time ? a two-stage approach (proposal, not implemented)
+- Interval guidelines: every minute is difficult. Every 10?20 minutes is within tolerance; every 1?2 hours, the error is almost negligible
 
 ## 8. Return Path Specification (iPhone → Muse)
 
@@ -364,7 +362,7 @@ Mechanism:
 
 Meaning of the terms that come up:
 
-- Passphrase (SECRET): anyone who knows the web app URL can call it. So you decide on a "passphrase" separate from the URL, and accept only submissions where the passphrase matches — that is how it is protected. Put the same value on both the GAS side and the Shortcuts side. Making it reject submissions while still at its initial value is safer, but in exchange, if you skip the step of "putting the same passphrase in both," submissions get rejected. What we actually stumbled on in verification was exactly this handling
+- Passphrase (SECRET): anyone who knows the web app URL can call it. So you decide on a "passphrase" separate from the URL, and accept only submissions where the passphrase matches ? that is how it is protected. Put the same value on both the GAS side and the Shortcuts side. Making it reject submissions while still at its initial value is safer, but in exchange, if you skip the step of "putting the same passphrase in both," submissions get rejected. What we actually stumbled on in verification was exactly this handling
 - Folder ID: the identifier for pointing to the dedicated folder above. Specifying by ID, not by the folder's name, is the reliable way
 
 Specifications to decide in consultation (also related to §11):
