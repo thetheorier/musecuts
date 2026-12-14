@@ -1,12 +1,13 @@
 # MuseCuts: Two-Way Integration Between Muse and iPhone Shortcuts
 
-Version: 1.2.5
+Version: 1.2.7
 Created: 2026/12/10
-Updated: 2026/12/13
+Updated: 2026/12/14
 Status: Plan document.
 Notation: "Verified" means confirmed on a real device; "proposal" means not yet decided. For privacy, proper nouns such as personal names and hospital names are omitted.
 
 ## 1. Purpose and Problem
+
 
 Time-based automations in iPhone Shortcuts can only be set to fixed times chosen in advance.
 
@@ -21,6 +22,8 @@ We call this whole mechanism "MuseCuts." Many apps and services related to Short
 ## 2. Overview of the Mechanism
 
 What we use is the "Notification" automation in Shortcuts. The key point of MuseCuts is to use a notification automation, not a time automation, as a general-purpose firing point.
+
+![Two-way integration overview](musecuts-en.png)
 
 ### 2.1 Outbound: Muse → iPhone
 
@@ -398,6 +401,14 @@ Notes:
 - The URL scheme is unofficial, and its behavior may change with Muse updates. There is also a verification report that many `hatch://` links did not open on the Mac version
 - Do not publish the GAS web app URL or `SECRET`. The design assumes anyone who knows the URL can call it, and protects it with `SECRET`
 - Avoiding false triggers: if Muse's ordinary messages (suggestions, reports, etc.) contain the filter word itself, the notification automation may fire unexpectedly. As a countermeasure, agree that when Muse refers to this mechanism in ordinary messages, it writes the name without the final s (e.g. musecut) and treats it internally as the full name. The actual filter word is used only in standalone command task messages
+
+## 9.5 Return path: sendMuseCuts
+
+This plan mainly covers the outbound path (Muse → iPhone). The return path (iPhone → Muse) is handled by sendMuseCuts, which writes to Google Drive via GAS for Muse to read. With both paths together, it becomes two-way integration in the true sense.
+
+sendMuseCuts plan:
+- Japanese: https://github.com/thetheorier/sendmusecuts/blob/main/sendMuseCuts-plan.md
+- English: https://github.com/thetheorier/sendmusecuts/blob/main/sendMuseCuts-plan.en.md
 
 ## 10. Steps for Readers to Reproduce with Their Own Muse (Minimal Configuration, Proposal)
 
